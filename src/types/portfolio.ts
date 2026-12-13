@@ -1,9 +1,5 @@
 export type ProjectCategory =
-  | "photography"
-  | "cinematography"
-  | "film"
-  | "directing"
-  | "experiments";
+  "photography" | "cinematography" | "film" | "directing" | "experiments";
 
 export const PROJECT_CATEGORIES: readonly {
   slug: ProjectCategory | "all";
@@ -123,7 +119,11 @@ export interface SiteSettingsBundle {
 export interface ArchiveEntry {
   id: string;
   media: MediaAsset;
-  kind: "behind-the-scenes" | "unreleased-frame" | "visual-study" | "experimental-footage";
+  kind:
+    | "behind-the-scenes"
+    | "unreleased-frame"
+    | "visual-study"
+    | "experimental-footage";
   indexLabel: string;
   year: number;
   note: string;

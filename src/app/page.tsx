@@ -1,191 +1,57 @@
+import { Label } from "@/components/ui/label";
+import { DESIGN_TOKENS } from "@/lib/design/tokens";
 
-import Image from "next/image";
-
-const projects = [
-  {
-    number: "01",
-    title: "Open Landscapes",
-    category: "PHOTOGRAPHY",
-    year: "2026",
-    image: "/media/projects/project-landscape.jpg",
-    className: "project-wide",
-  },
-  {
-    number: "02",
-    title: "Human Form",
-    category: "PORTRAITURE",
-    year: "2026",
-    image: "/media/projects/project-portrait.jpg",
-    className: "",
-  },
-  {
-    number: "03",
-    title: "After Hours",
-    category: "FILM & EVENT",
-    year: "2026",
-    image: "/media/projects/project-event.jpg",
-    className: "",
-  },
-];
+const swatches = Object.entries(DESIGN_TOKENS.colors).filter(
+  ([name]) => !name.startsWith("hairline")
+);
 
 export default function Home() {
   return (
-    <main id="top">
-      <header className="site-header">
-        <a href="#top" className="wordmark">PABI®</a>
+    <section className="max-w-site px-gutter pb-section mx-auto w-full pt-[calc(var(--nav-height)+4rem)]">
+      <Label>Foundation check</Label>
+      <h1 className="mt-8 font-serif text-[clamp(3.25rem,10vw,10rem)] leading-[0.92] font-light tracking-tight">
+        Photography <span className="italic">&amp;</span> film.
+      </h1>
+      <p className="text-grey mt-8 max-w-xl">
+        Temporary page. The cinematic homepage replaces it in the next phase.
+      </p>
 
-        <nav className="main-nav">
-          <a href="#work">WORK</a>
-          <a href="#about">ABOUT</a>
-          <a href="#contact">CONTACT</a>
-        </nav>
-
-        <span className="header-location">CAPE TOWN, ZA</span>
-      </header>
-
-      <section className="hero">
-        <video
-          className="hero-video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-label="PABI cinematic opening film"
-        >
-          <source src="/media/hero/pabi-opening.mp4" type="video/mp4" />
-        </video>
-
-        <div className="hero-overlay" />
-
-        <div className="hero-content">
-          <p className="eyebrow">INDEPENDENT PHOTOGRAPHER & FILMMAKER</p>
-          <h1>Images that<br />stay with you.</h1>
-          <a href="#work" className="hero-link">
-            EXPLORE SELECTED WORK <span>↗</span>
-          </a>
-        </div>
-
-        <span className="hero-index">01 — 04 / VISUAL JOURNAL</span>
-        <span className="hero-scroll">SCROLL TO EXPLORE ↓</span>
-      </section>
-
-      <section id="work" className="work-section">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">A SELECTION OF RECENT WORK</p>
-            <h2>Selected work<span>®</span></h2>
-          </div>
-          <span className="section-count">2024 — 2026</span>
-        </div>
-
-        <div className="project-grid">
-          {projects.map((project) => (
-            <article
-              key={project.number}
-              className={`project-card ${project.className}`}
-            >
-              <div className="project-image">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  sizes="(max-width: 700px) 100vw, 50vw"
-                />
-                <span className="project-number">{project.number}</span>
-              </div>
-
-              <div className="project-info">
-                <div>
-                  <h3>{project.title}</h3>
-                  <p>{project.category}</p>
-                </div>
-                <span>{project.year}</span>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="films" className="films-section">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">MOVING IMAGE / 001</p>
-            <h2>Selected films<span>®</span></h2>
-          </div>
-          <span className="section-count">VIDEO ARCHIVE</span>
-        </div>
-
-        <article className="film-card">
-          <div className="film-player">
-            <video
-              controls
-              playsInline
-              preload="metadata"
-              aria-label="Watch GAOPI 03"
-            >
-              <source
-                src="/media/projects/gaopi-03.mp4"
-                type="video/mp4"
-              />
-              Your browser does not support video playback.
-            </video>
-          </div>
-
-          <div className="film-info">
-            <div>
-              <h3>GAOPI 03</h3>
-              <p>FILM / VISUAL STORYTELLING</p>
-            </div>
-            <span>02 — FILM ARCHIVE</span>
-          </div>
-        </article>
-      </section>
-
-      <section id="about" className="about-section">
-        <p className="eyebrow">BEHIND THE LENS</p>
-        <h2>
-          A visual practice built around people, places and perspective.
-        </h2>
-        <p className="about-description">
-          Exploring the world through photography and moving images.
-          An independent creative practice based in South Africa.
-        </p>
-      </section>
-
-      <footer id="contact" className="site-footer">
+      <dl className="border-hairline mt-20 grid gap-8 border-t pt-8 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="eyebrow">HAVE A PROJECT IN MIND?</p>
-          <h2>Let's create<br />something lasting.</h2>
+          <Label as="dt">Display</Label>
+          <dd className="font-display mt-3 text-5xl tracking-[0.18em]">Pabi</dd>
         </div>
-
-        <a href="mailto:hello@pabi.studio">GET IN TOUCH ↗</a>
-
-        <div className="social-links">
-          <p className="eyebrow">FIND ME ELSEWHERE</p>
-
-          <a
-            href="https://www.instagram.com/paballo_sebetle/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            INSTAGRAM <span>@PABALLO_SEBETLE ↗</span>
-          </a>
-
-          <a
-            href="https://www.youtube.com/@droneslicer2610/featured"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            YOUTUBE <span>@DRONESLICER2610 ↗</span>
-          </a>
+        <div>
+          <Label as="dt">Editorial</Label>
+          <dd className="mt-3 font-serif text-4xl font-light italic">
+            Light & Shadow
+          </dd>
         </div>
-
-        <div className="footer-bottom">
-          <span>PABI® — 2026</span>
-          <a href="#top">BACK TO TOP ↑</a>
+        <div>
+          <Label as="dt">Interface</Label>
+          <dd className="mt-3 text-lg">Navigation and controls</dd>
         </div>
-      </footer>
-    </main>
+        <div>
+          <Label as="dt">Metadata</Label>
+          <dd className="mt-3 font-mono text-sm tracking-[0.18em] uppercase">
+            Frame 001 / 24fps
+          </dd>
+        </div>
+      </dl>
+
+      <ul className="mt-16 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-9">
+        {swatches.map(([name, hex]) => (
+          <li key={name}>
+            <div
+              className="border-hairline h-16 border"
+              style={{ backgroundColor: hex }}
+            />
+            <p className="text-grey mt-2 font-mono text-[0.625rem] tracking-[0.12em] uppercase">
+              {name}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
